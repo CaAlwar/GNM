@@ -82,6 +82,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
     }
 
     .brand-emblem {
@@ -127,6 +128,7 @@
       padding: 6px 2px;
       border-bottom: 2px solid transparent;
       transition: all 0.2s ease;
+      cursor: pointer;
     }
 
     .nav-link:hover,
@@ -190,6 +192,21 @@
     .btn-outline-light:hover {
       border-color: var(--gold-400);
       background: rgba(207, 160, 59, 0.14);
+    }
+
+    /* Page Tabs / Views */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Typography Helpers */
@@ -382,6 +399,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
     }
 
     .card-link:hover {
@@ -965,27 +983,31 @@
         grid-template-columns: 1fr;
       }
     }
-</style>
+  </style>
 </head>
 <body>
+
+  <!-- Header -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-logo">
+      <a onclick="showPage('home')" class="brand-logo">
         <div class="brand-emblem">MA</div>
         <div class="brand-name">Mr Accountant <span>by GNM</span></div>
       </a>
 
       <nav class="nav-menu">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a onclick="showPage('home')" id="nav-home" class="nav-link active">Home</a>
+        <a onclick="showPage('services')" id="nav-services" class="nav-link">Services</a>
+        <a onclick="showPage('about')" id="nav-about" class="nav-link">About</a>
+        <a onclick="showPage('contact')" id="nav-contact" class="nav-link">Contact</a>
         <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-whatsapp hide-sm">WhatsApp Us</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <!-- ==================== HOME PAGE ==================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Hero -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div>
@@ -993,8 +1015,8 @@
           <h1>Your Trusted Partner for <span>Accounts, Tax &amp; Business Growth</span></h1>
           <p class="hero-lead">At Mr Accountant, we help individuals, startups, and established businesses stay compliant and scale with confidence &mdash; guided by accuracy, strategy, and long-term growth.</p>
           <div class="hero-cta-row">
-            <a href="services.html" class="btn btn-gold">Explore Our Services</a>
-            <a href="contact.html" class="btn btn-outline-light">Get in Touch</a>
+            <button onclick="showPage('services')" class="btn btn-gold">Explore Our Services</button>
+            <button onclick="showPage('contact')" class="btn btn-outline-light">Get in Touch</button>
           </div>
           <a href="tel:+918209259656" class="hero-phone-note">+91 82092 59656</a>
         </div>
@@ -1006,12 +1028,14 @@
       </div>
     </section>
 
+    <!-- Motto Strip -->
     <div class="motto-bar">
       <div class="container">
         <p><span>&ldquo;</span>Discipline Creates Freedom<span>&rdquo;</span></p>
       </div>
     </div>
 
+    <!-- What We Do / Our Core Services -->
     <section class="section-pad">
       <div class="container">
         <div class="section-head">
@@ -1024,30 +1048,31 @@
           <div class="core-card">
             <h3>Accounting &amp; Bookkeeping</h3>
             <p>Accurate daily financial record-keeping and management to keep your business on solid ground. We handle the numbers so you can focus on growth.</p>
-            <a href="services.html" class="card-link">Explore Service &rarr;</a>
+            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
           </div>
 
           <div class="core-card">
             <h3>Taxation &amp; Compliance</h3>
             <p>Income Tax Returns (ITR), GST Compliance, and TDS Returns &mdash; filed on time, every time. Stay compliant without the stress.</p>
-            <a href="services.html" class="card-link">Explore Service &rarr;</a>
+            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
           </div>
 
           <div class="core-card">
             <h3>Financial &amp; Business Advisory</h3>
             <p>Strategic financial planning, business consultancy, and MIS reports to help you make informed decisions and build a stronger future.</p>
-            <a href="services.html" class="card-link">Explore Service &rarr;</a>
+            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
           </div>
 
           <div class="core-card">
             <h3>Corporate &amp; Assurance Services</h3>
             <p>Business registration, audit &amp; assurance, and professional corporate services that give your business the credibility it deserves.</p>
-            <a href="services.html" class="card-link">Explore Service &rarr;</a>
+            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Philosophy Band -->
     <section class="quote-band">
       <div class="container">
         <blockquote>&ldquo;Discipline Creates Freedom&rdquo;</blockquote>
@@ -1055,6 +1080,7 @@
       </div>
     </section>
 
+    <!-- Our Promise / Why Choose Mr Accountant? -->
     <section class="section-pad">
       <div class="container why-split">
         <div class="why-media">
@@ -1096,6 +1122,7 @@
       </div>
     </section>
 
+    <!-- Bottom CTA -->
     <section class="cta-banner">
       <div class="container">
         <h2>Ready to Take Control of Your Finances?</h2>
@@ -1108,6 +1135,359 @@
     </section>
   </main>
 
+  <!-- ==================== SERVICES PAGE ==================== -->
+  <main id="page-services" class="page-view">
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="kicker kicker-light">What We Offer</span>
+        <h1>Comprehensive Financial &amp; Business Services</h1>
+        <p>From daily bookkeeping to strategic advisory &mdash; every service you need to stay compliant, grow confidently, and build lasting financial freedom.</p>
+      </div>
+    </section>
+
+    <section class="section-pad" style="background: var(--slate-50);">
+      <div class="container">
+
+        <!-- 01 -->
+        <div class="service-category-block">
+          <div class="service-cat-header">
+            <div class="cat-num">01</div>
+            <div>
+              <h2>Accounting &amp; Bookkeeping</h2>
+              <p>Accurate, organised financial records are the foundation of every successful business. We handle your day-to-day accounting so you always know exactly where you stand.</p>
+            </div>
+          </div>
+          <div class="subservices-grid">
+            <div class="subservice-card">
+              <h3>Accounting &amp; Bookkeeping</h3>
+              <p>Daily financial record-keeping, ledger management, bank reconciliation, and monthly financial statements &mdash; maintained with precision so your books are always audit-ready.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="service-category-block">
+          <div class="service-cat-header">
+            <div class="cat-num">02</div>
+            <div>
+              <h2>Taxation &amp; Compliance</h2>
+              <p>Tax obligations can be complex and time-sensitive. We ensure every filing is accurate, on time, and fully compliant &mdash; so you never face penalties or last-minute stress.</p>
+            </div>
+          </div>
+          <div class="subservices-grid">
+            <div class="subservice-card">
+              <h3>Income Tax Return (ITR)</h3>
+              <p>Preparation and filing of individual and business income tax returns with maximum legitimate deductions and full compliance with the Income Tax Act.</p>
+            </div>
+            <div class="subservice-card">
+              <h3>GST Compliance</h3>
+              <p>GST registration, monthly/quarterly return filing (GSTR-1, GSTR-3B), annual returns, and reconciliation to keep your business fully GST-compliant.</p>
+            </div>
+            <div class="subservice-card">
+              <h3>TDS Returns</h3>
+              <p>Accurate TDS deduction calculations, quarterly TDS return filing, and TDS certificate issuance &mdash; ensuring you meet all withholding tax obligations on time.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="service-category-block">
+          <div class="service-cat-header">
+            <div class="cat-num">03</div>
+            <div>
+              <h2>Financial &amp; Business Advisory</h2>
+              <p>Beyond compliance, we help you think strategically. Our advisory services translate your financial data into clear insights and actionable plans for growth.</p>
+            </div>
+          </div>
+          <div class="subservices-grid">
+            <div class="subservice-card">
+              <h3>Financial Planning</h3>
+              <p>Personalised financial planning covering cash flow management, investment strategy, budgeting, and long-term wealth building aligned with your goals.</p>
+            </div>
+            <div class="subservice-card">
+              <h3>Business Consultancy</h3>
+              <p>Strategic business advice on structure, operations, profitability, and growth &mdash; drawing on deep expertise across industries and business stages.</p>
+            </div>
+            <div class="subservice-card">
+              <h3>MIS Reports &amp; Analysis</h3>
+              <p>Management Information System reports that give you a clear, real-time picture of your business performance &mdash; enabling faster, smarter decisions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 -->
+        <div class="service-category-block" style="margin-bottom: 0;">
+          <div class="service-cat-header">
+            <div class="cat-num">04</div>
+            <div>
+              <h2>Corporate &amp; Assurance Services</h2>
+              <p>From starting a new venture to ensuring your existing business meets regulatory standards &mdash; we provide the professional services that give your business credibility and structure.</p>
+            </div>
+          </div>
+          <div class="subservices-grid">
+            <div class="subservice-card">
+              <h3>Business Registration</h3>
+              <p>End-to-end assistance with company incorporation, LLP registration, partnership firm registration, and all associated regulatory filings with MCA and ROC.</p>
+            </div>
+            <div class="subservice-card">
+              <h3>Audit &amp; Assurance</h3>
+              <p>Statutory audits, internal audits, and tax audits conducted with independence and thoroughness &mdash; providing stakeholders with confidence in your financial statements.</p>
+            </div>
+            <div class="subservice-card">
+              <h3>Other Professional Services</h3>
+              <p>MSME registration, FSSAI licensing, trademark filing, and other professional compliance services tailored to your specific business requirements.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Our Foundation / Core Values -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Our Foundation</span>
+          <h2>Our Core Values</h2>
+        </div>
+
+        <div class="values-5-grid">
+          <div class="value-box">
+            <h3>Accuracy Today</h3>
+            <p>Every number matters. We bring meticulous attention to detail to every engagement.</p>
+          </div>
+          <div class="value-box">
+            <h3>Strategy for Tomorrow</h3>
+            <p>We don&rsquo;t just record the past &mdash; we help you plan a stronger financial future.</p>
+          </div>
+          <div class="value-box">
+            <h3>Consistency Always</h3>
+            <p>Reliable, repeatable service you can count on &mdash; month after month, year after year.</p>
+          </div>
+          <div class="value-box">
+            <h3>Growth Together</h3>
+            <p>Your success is our success. We grow alongside our clients as long-term partners.</p>
+          </div>
+          <div class="value-box">
+            <h3>Long-term Growth</h3>
+            <p>Every decision we make is guided by what&rsquo;s best for your long-term financial health.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services CTA -->
+    <section class="cta-banner">
+      <div class="container">
+        <h2>Not Sure Which Service You Need?</h2>
+        <p>Reach out and we&rsquo;ll guide you to the right solution for your situation.</p>
+        <div class="cta-actions">
+          <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20need%20guidance%20on%20which%20service%20is%20right%20for%20me." target="_blank" rel="noopener" class="btn btn-whatsapp">Talk to Us on WhatsApp</a>
+          <button onclick="showPage('contact')" class="btn btn-gold">Send an Enquiry</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ABOUT PAGE ==================== -->
+  <main id="page-about" class="page-view">
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="kicker kicker-light">Our Story</span>
+        <h1>Built on the Belief That Discipline Creates Freedom</h1>
+        <p>Mr Accountant was founded with a simple conviction: when individuals and businesses take control of their finances with discipline and clarity, they unlock the freedom to grow, invest, and thrive.</p>
+      </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section class="section-pad">
+      <div class="container about-split">
+        <div class="about-text">
+          <span class="kicker">Our Background</span>
+          <h2>Who We Are</h2>
+          <p><strong>Mr Accountant</strong> is presented by <strong>GNM &mdash; Global Network of Management</strong> &mdash; a professional services firm based in Alwar, Rajasthan. We serve individuals, startups, and established businesses across India who need a trusted partner for their accounting, taxation, and business growth needs.</p>
+          <p>We believe that financial clarity is not a luxury &mdash; it is the foundation of every confident business decision. Our team brings together expertise in accounting, taxation, compliance, and strategic advisory to deliver a complete financial partnership under one roof.</p>
+          <p>Whether you are filing your first ITR, registering a new company, or planning your next phase of growth, we bring the same commitment: <strong>accuracy today, strategy for tomorrow, and consistency always.</strong></p>
+        </div>
+
+        <div class="about-profile-card">
+          <img src="external/image_8EBViP.png" alt="Mr Accountant — GNM professional" />
+          <div class="role-label">Mr Accountant &mdash; GNM professional</div>
+          <div class="tagline-highlight">&ldquo;A Better You. A Brighter Tomorrow.&rdquo;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Philosophy -->
+    <section class="quote-band">
+      <div class="container" style="max-width: 820px;">
+        <span class="kicker kicker-light">Our Guiding Principle</span>
+        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 16px;">Our Philosophy</h2>
+        <p style="color: #dce5f2; font-size: 1.05rem; margin-bottom: 24px;">This is not just our tagline &mdash; it is the lens through which we approach every client engagement. Financial discipline &mdash; accurate records, timely compliance, strategic planning &mdash; is what creates the freedom to make bold decisions, seize opportunities, and build the future you envision.</p>
+        <blockquote>&ldquo;Discipline Creates Freedom&rdquo;</blockquote>
+        <cite>&mdash; Mr Accountant, GNM</cite>
+      </div>
+    </section>
+
+    <!-- What Drives Us / What Guides Us -->
+    <section class="section-pad" style="background: var(--slate-50);">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">What Drives Us</span>
+          <h2>What Guides Us</h2>
+        </div>
+
+        <div class="guides-4-grid">
+          <div class="guide-card">
+            <span class="num">01</span>
+            <h3>Accuracy</h3>
+            <p>We hold ourselves to the highest standard of precision. Every figure, every filing, every report is verified and correct.</p>
+          </div>
+          <div class="guide-card">
+            <span class="num">02</span>
+            <h3>Strategy</h3>
+            <p>We look beyond compliance to help you plan ahead &mdash; turning financial data into actionable insight.</p>
+          </div>
+          <div class="guide-card">
+            <span class="num">03</span>
+            <h3>Consistency</h3>
+            <p>Our clients trust us because we show up reliably, every time. No surprises, no missed deadlines.</p>
+          </div>
+          <div class="guide-card">
+            <span class="num">04</span>
+            <h3>Long-term Growth</h3>
+            <p>We measure our success by yours. Every recommendation we make is oriented toward your sustainable, long-term growth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Commitment / Our Promise to You -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Our Commitment</span>
+          <h2>Our Promise to You</h2>
+        </div>
+
+        <div class="values-5-grid">
+          <div class="value-box">
+            <h3>Timely Service</h3>
+            <p>Every deadline met. Every filing on time. We respect your time and your compliance calendar.</p>
+          </div>
+          <div class="value-box">
+            <h3>Reliable Support</h3>
+            <p>A team that is always reachable. Your questions get answered promptly and clearly.</p>
+          </div>
+          <div class="value-box">
+            <h3>Client-Focused Approach</h3>
+            <p>We tailor every engagement to your specific goals, industry, and stage of growth.</p>
+          </div>
+          <div class="value-box">
+            <h3>Professional Approach</h3>
+            <p>CA-level expertise delivered with integrity, confidentiality, and the highest professional standards.</p>
+          </div>
+          <div class="value-box">
+            <h3>Long-term Partnership</h3>
+            <p>We are not a one-time service provider. We are your long-term financial partner, invested in your journey.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+          <button onclick="showPage('services')" class="btn btn-navy">Explore Our Services</button>
+          <button onclick="showPage('contact')" class="btn btn-gold">Get in Touch</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT PAGE ==================== -->
+  <main id="page-contact" class="page-view">
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="kicker kicker-light">Get in Touch</span>
+        <h1>We&rsquo;re Here to Help You Move Forward</h1>
+        <p>Whether you have a question, need a consultation, or are ready to get started &mdash; reach out and we&rsquo;ll respond promptly.</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container contact-grid">
+        <div class="contact-card-dark">
+          <span class="kicker kicker-light" style="margin-bottom: 6px;">Reach Us Directly</span>
+          <h2>Contact Details</h2>
+
+          <div class="contact-detail">
+            <small>Phone</small>
+            <div><a href="tel:+918209259656">+91 82092 59656</a></div>
+          </div>
+
+          <div class="contact-detail">
+            <small>Email</small>
+            <div><a href="mailto:CAAlwar.1998@gmail.com">CAAlwar.1998@gmail.com</a></div>
+          </div>
+
+          <div class="contact-detail">
+            <small>Location</small>
+            <div>Alwar, Rajasthan, India</div>
+          </div>
+
+          <div class="contact-detail">
+            <small>Working Hours</small>
+            <div>Monday &ndash; Saturday, 10:00 AM &ndash; 7:00 PM IST</div>
+          </div>
+
+          <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">Chat on WhatsApp</a>
+        </div>
+
+        <div class="enquiry-box">
+          <h2>Send Us a Message</h2>
+          <p>Fill in the form and we&rsquo;ll get back to you within one business day.</p>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="field">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" required placeholder="Enter your full name" />
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="c-phone" required placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="field">
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="c-service">Service Needed</label>
+              <select id="c-service">
+                <option value="Accounting & Bookkeeping">Accounting &amp; Bookkeeping</option>
+                <option value="Income Tax Return (ITR)">Income Tax Return (ITR)</option>
+                <option value="GST Compliance">GST Compliance</option>
+                <option value="TDS Returns">TDS Returns</option>
+                <option value="Financial Planning">Financial Planning</option>
+                <option value="Business Consultancy">Business Consultancy</option>
+                <option value="MIS Reports & Analysis">MIS Reports &amp; Analysis</option>
+                <option value="Business Registration">Business Registration</option>
+                <option value="Audit & Assurance">Audit &amp; Assurance</option>
+                <option value="Other Professional Services">Other Professional Services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-msg">Message *</label>
+              <textarea id="c-msg" rows="4" required placeholder="How can we help you?"></textarea>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="submit" class="btn btn-gold" style="flex: 1;">Send via WhatsApp</button>
+              <button type="button" onclick="sendViaEmail()" class="btn btn-navy" style="flex: 1;">Send via Email</button>
+            </div>
+            <div id="form-status" class="form-status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1119,20 +1499,20 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a onclick="showPage('home')" style="cursor:pointer;">Home</a></li>
+            <li><a onclick="showPage('services')" style="cursor:pointer;">Services</a></li>
+            <li><a onclick="showPage('about')" style="cursor:pointer;">About</a></li>
+            <li><a onclick="showPage('contact')" style="cursor:pointer;">Contact</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Our Services</h4>
           <ul>
-            <li><a href="services.html">Accounting &amp; Bookkeeping</a></li>
-            <li><a href="services.html">Taxation &amp; Compliance</a></li>
-            <li><a href="services.html">Financial &amp; Business Advisory</a></li>
-            <li><a href="services.html">Corporate &amp; Assurance Services</a></li>
+            <li><a onclick="showPage('services')" style="cursor:pointer;">Accounting &amp; Bookkeeping</a></li>
+            <li><a onclick="showPage('services')" style="cursor:pointer;">Taxation &amp; Compliance</a></li>
+            <li><a onclick="showPage('services')" style="cursor:pointer;">Financial &amp; Business Advisory</a></li>
+            <li><a onclick="showPage('services')" style="cursor:pointer;">Corporate &amp; Assurance Services</a></li>
           </ul>
         </div>
 
@@ -1152,9 +1532,57 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20connect." target="_blank" rel="noopener" class="wa-float">
     WhatsApp Us
   </a>
 
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+
+      const target = document.getElementById('page-' + pageId);
+      const navItem = document.getElementById('nav-' + pageId);
+      if (target) target.classList.add('active');
+      if (navItem) navItem.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const service = document.getElementById('c-service').value;
+      const msg = document.getElementById('c-msg').value.trim();
+
+      const text = `Hello Mr Accountant (GNM),%0A%0A*Website Enquiry*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}${email ? '%0A*Email:* ' + encodeURIComponent(email) : ''}%0A*Service:* ${encodeURIComponent(service)}%0A*Message:* ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/918209259656?text=${text}`, '_blank');
+
+      const status = document.getElementById('form-status');
+      status.style.display = 'block';
+      status.textContent = 'Opening WhatsApp with your message details. We respond within one business day!';
+    }
+
+    function sendViaEmail() {
+      const name = document.getElementById('c-name').value.trim() || 'Website Visitor';
+      const phone = document.getElementById('c-phone').value.trim() || 'Not provided';
+      const email = document.getElementById('c-email').value.trim() || 'Not provided';
+      const service = document.getElementById('c-service').value;
+      const msg = document.getElementById('c-msg').value.trim() || 'Please get in touch with me.';
+
+      const subject = encodeURIComponent(`Website Enquiry: ${service} - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service: ${service}
+
+Message:
+${msg}`);
+      window.location.href = `mailto:CAAlwar.1998@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
 </body>
 </html>
