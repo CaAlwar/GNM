@@ -132,7 +132,7 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 3rem;
             align-items: center;
         }
@@ -214,39 +214,44 @@
             text-align: center;
         }
 
-        /* Circular Profile Image (Photo 1) */
+        /* Adjusted Circular Profile Image (image_rhgHFt.png) */
         .circle-frame {
-            width: 340px;
-            height: 340px;
+            width: 390px;
+            height: 390px;
             border-radius: 50%;
-            border: 5px solid var(--gold);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 6px solid var(--gold);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
             overflow: hidden;
             background-color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .circle-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            transform: scale(1.04);
         }
 
         .image-caption {
-            margin-top: 14px;
-            font-size: 0.95rem;
+            margin-top: 16px;
+            font-size: 0.98rem;
             color: var(--gold-light);
             font-weight: 600;
             letter-spacing: 0.3px;
         }
 
         .quote-pill {
-            margin-top: 8px;
+            margin-top: 6px;
             font-style: italic;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: #CBD5E1;
         }
 
-        /* Home Office Showcase Banner (Photo 4 on Home Page) */
+        /* Fourth Photo Showcase on Home Page (image_3tz2Uu.png) */
         .home-office-showcase {
             max-width: 1200px;
             margin: -2rem auto 3rem;
@@ -266,7 +271,7 @@
 
         .office-card img {
             width: 100%;
-            height: 340px;
+            height: 350px;
             object-fit: cover;
             display: block;
         }
@@ -426,7 +431,7 @@
             font-size: 0.95rem;
         }
 
-        /* Detailed Services Section (Photo 3 in Services) */
+        /* Detailed Services Section (Third Photo: image_GKNyZr.png) */
         .service-visual-banner {
             margin-bottom: 3.5rem;
             background: var(--white);
@@ -441,7 +446,7 @@
 
         .service-visual-banner img {
             width: 100%;
-            height: 320px;
+            height: 330px;
             object-fit: cover;
             display: block;
         }
@@ -518,7 +523,7 @@
             font-size: 0.93rem;
         }
 
-        /* About Us Section (Photo 2 in About Us) */
+        /* About Us Section (Second Photo: image_AajaX0.png) */
         .about-section {
             background-color: var(--white);
         }
@@ -535,8 +540,7 @@
 
         .about-banner-box img {
             width: 100%;
-            max-height: 400px;
-            object-fit: cover;
+            height: auto;
             display: block;
         }
 
@@ -850,8 +854,8 @@
             }
 
             .circle-frame {
-                width: 280px;
-                height: 280px;
+                width: 310px;
+                height: 310px;
             }
         }
     </style>
@@ -876,7 +880,7 @@
         </nav>
     </header>
 
-    <!-- Hero Section (Home Page with Photo 1 in Circle) -->
+    <!-- Hero Section (Home Page with 1st Photo in Adjusted Circle) -->
     <section id="home" class="hero">
         <div class="hero-container">
             <div class="hero-text">
@@ -893,10 +897,10 @@
                 </div>
             </div>
 
-            <!-- Right Side Circular Frame with Photo 1 -->
+            <!-- Right Side Circular Frame with Exact 1st Uploaded Filename -->
             <div class="hero-visual">
                 <div class="circle-frame">
-                    <img src="photo1.jpg" alt="Professional accounting office environment - Mr Accountant by GNM">
+                    <img src="image_rhgHFt.png" alt="Professional accounting office environment - Mr Accountant by GNM">
                 </div>
                 <div class="image-caption">Professional accounting office environment</div>
                 <div class="quote-pill">“Discipline Creates Freedom”</div>
@@ -904,10 +908,10 @@
         </div>
     </section>
 
-    <!-- Fourth Photo Showcase on Home Page -->
+    <!-- Fourth Photo Showcase on Home Page (Exact 4th Uploaded Filename) -->
     <div class="home-office-showcase">
         <div class="office-card">
-            <img src="photo4.jpg" alt="Collaborative Corporate Advisory Session - Mr Accountant by GNM">
+            <img src="image_3tz2Uu.png" alt="Collaborative Corporate Advisory Session - Mr Accountant by GNM">
             <div class="office-card-content">
                 <span>Our Collaborative Workspace</span>
                 <h3>Dedicated Strategy &amp; Compliance Team</h3>
@@ -993,7 +997,7 @@
         </div>
     </section>
 
-    <!-- Comprehensive Financial & Business Services (Third Photo in Services) -->
+    <!-- Comprehensive Financial & Business Services (Exact 3rd Uploaded Filename) -->
     <section id="services">
         <div class="container">
             <div class="section-header">
@@ -1004,7 +1008,7 @@
 
             <!-- Third Photo Banner inside Services -->
             <div class="service-visual-banner">
-                <img src="photo3.jpg" alt="Financial Analysis and Advisory Review - Mr Accountant by GNM">
+                <img src="image_GKNyZr.png" alt="Financial Analysis and Advisory Review - Mr Accountant by GNM">
                 <div class="service-visual-text">
                     <span class="section-tag">Data-Driven Precision</span>
                     <h3>Precision Reporting &amp; Strategic Insight</h3>
@@ -1099,7 +1103,7 @@
         </div>
     </section>
 
-    <!-- About Us Section (Second Photo in About Us) -->
+    <!-- About Us Section (Exact 2nd Uploaded Filename) -->
     <section id="about" class="about-section">
         <div class="container">
             <div class="section-header">
@@ -1110,7 +1114,7 @@
 
             <!-- Second Photo Banner inside About Us -->
             <div class="about-banner-box">
-                <img src="photo2.jpg" alt="Mr Accountant Presenting by GNM - Global Network of Management Official Banner">
+                <img src="image_AajaX0.png" alt="Mr Accountant Presenting by GNM - Global Network of Management Official Banner">
                 <div class="about-banner-caption">Mr Accountant — Presenting by GNM (Global Network of Management) | A Better You, A Brighter Tomorrow</div>
             </div>
 
