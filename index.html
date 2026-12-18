@@ -1,1588 +1,1345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr Accountant by GNM — Global Network of Management</title>
-  <style>
-    :root {
-      --navy-950: #061329;
-      --navy-900: #0b1f3f;
-      --navy-800: #132d59;
-      --navy-700: #1d3f78;
-      --gold-600: #b58628;
-      --gold-500: #cfa03b;
-      --gold-400: #e3bb5e;
-      --gold-100: #fbf5e6;
-      --gold-50: #fdfaf2;
-      --whatsapp: #1fa855;
-      --whatsapp-dark: #178a44;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-      --radius: 12px;
-      --shadow-sm: 0 2px 10px rgba(6, 19, 41, 0.05);
-      --shadow-md: 0 10px 28px rgba(6, 19, 41, 0.08);
-      --shadow-lg: 0 20px 45px rgba(6, 19, 41, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--slate-900);
-      background: var(--white);
-      line-height: 1.65;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header / Navbar */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-      gap: 16px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-emblem {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-      border: 2px solid var(--gold-500);
-      color: var(--gold-400);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      line-height: 1.2;
-    }
-
-    .brand-name span {
-      color: var(--gold-600);
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-left: 4px;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-link {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--slate-700);
-      padding: 6px 2px;
-      border-bottom: 2px solid transparent;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--navy-900);
-      border-bottom-color: var(--gold-500);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: var(--white);
-      box-shadow: 0 4px 12px rgba(31, 168, 85, 0.25);
-    }
-
-    .btn-whatsapp:hover {
-      background: var(--whatsapp-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
-      color: var(--white);
-      box-shadow: 0 4px 14px rgba(207, 160, 59, 0.3);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(207, 160, 59, 0.4);
-    }
-
-    .btn-navy {
-      background: var(--navy-900);
-      color: var(--white);
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-800);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline-light {
-      background: transparent;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      color: var(--white);
-    }
-
-    .btn-outline-light:hover {
-      border-color: var(--gold-400);
-      background: rgba(207, 160, 59, 0.14);
-    }
-
-    /* Page Tabs / Views */
-    .page-view {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Typography Helpers */
-    .kicker {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.3px;
-      color: var(--gold-600);
-      margin-bottom: 10px;
-    }
-
-    .kicker-light {
-      color: var(--gold-400);
-    }
-
-    .section-pad {
-      padding: 80px 0;
-    }
-
-    .section-head {
-      max-width: 720px;
-      margin: 0 auto 52px;
-      text-align: center;
-    }
-
-    .section-head h2 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      line-height: 1.22;
-      margin-bottom: 14px;
-    }
-
-    .section-head p {
-      font-size: 1.06rem;
-      color: var(--slate-600);
-    }
-
-    /* Hero Section */
-    .hero-section {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
-      color: var(--white);
-      padding: 84px 0 88px;
-      position: relative;
-      border-bottom: 4px solid var(--gold-500);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: rgba(207, 160, 59, 0.16);
-      border: 1px solid rgba(227, 187, 94, 0.45);
-      color: var(--gold-400);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.4px;
-    }
-
-    .hero-section h1 {
-      font-size: 2.85rem;
-      font-weight: 800;
-      line-height: 1.16;
-      margin-bottom: 18px;
-    }
-
-    .hero-section h1 span {
-      color: var(--gold-400);
-    }
-
-    .hero-lead {
-      font-size: 1.12rem;
-      color: #dce5f2;
-      margin-bottom: 28px;
-      max-width: 580px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
-    .hero-phone-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.98rem;
-      color: var(--gold-400);
-      font-weight: 700;
-    }
-
-    .hero-visual {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(227, 187, 94, 0.35);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .hero-visual img {
-      width: 100%;
-      max-width: 350px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid var(--gold-500);
-      display: block;
-      margin: 0 auto 14px;
-    }
-
-    .hero-visual-caption {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    /* Motto Banner */
-    .motto-bar {
-      background: var(--gold-50);
-      border-bottom: 1px solid #eedcb3;
-      padding: 22px 0;
-      text-align: center;
-    }
-
-    .motto-bar p {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: 0.3px;
-    }
-
-    .motto-bar span {
-      color: var(--gold-600);
-    }
-
-    /* 4-Card Core Services Grid (Home) */
-    .cards-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-    }
-
-    .core-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-top: 4px solid var(--navy-900);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s ease;
-    }
-
-    .core-card:hover {
-      transform: translateY(-4px);
-      border-top-color: var(--gold-500);
-      box-shadow: var(--shadow-md);
-    }
-
-    .core-card h3 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 12px;
-    }
-
-    .core-card p {
-      color: var(--slate-600);
-      font-size: 0.98rem;
-      margin-bottom: 18px;
-    }
-
-    .card-link {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--gold-600);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .card-link:hover {
-      color: var(--navy-900);
-    }
-
-    /* Philosophy Quote Band */
-    .quote-band {
-      background: var(--navy-900);
-      color: var(--white);
-      padding: 64px 0;
-      text-align: center;
-      border-top: 3px solid var(--gold-500);
-      border-bottom: 3px solid var(--gold-500);
-    }
-
-    .quote-band blockquote {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--gold-400);
-      margin-bottom: 10px;
-    }
-
-    .quote-band cite {
-      font-style: normal;
-      font-size: 0.98rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    /* Why Choose Us (Home) */
-    .why-split {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .why-media {
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 3px solid var(--gold-500);
-      box-shadow: var(--shadow-md);
-      background: var(--navy-950);
-    }
-
-    .why-media img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .why-media-caption {
-      padding: 12px 16px;
-      background: var(--navy-900);
-      color: var(--gold-400);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .numbered-list {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      margin-top: 28px;
-    }
-
-    .num-item {
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
-      background: var(--slate-50);
-      padding: 20px;
-      border-radius: var(--radius);
-      border-left: 4px solid var(--gold-500);
-    }
-
-    .num-badge {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--gold-600);
-      background: var(--gold-100);
-      border: 1px solid #e6cfa0;
-      padding: 6px 12px;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    .num-item h4 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 4px;
-    }
-
-    .num-item p {
-      font-size: 0.95rem;
-      color: var(--slate-600);
-    }
-
-    /* CTA Banner */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-      color: var(--white);
-      padding: 68px 0;
-      text-align: center;
-    }
-
-    .cta-banner h2 {
-      font-size: 2.15rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .cta-banner p {
-      color: #dce5f2;
-      font-size: 1.08rem;
-      max-width: 620px;
-      margin: 0 auto 28px;
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-    }
-
-    /* Page Hero (Subpages) */
-    .subpage-hero {
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-900));
-      color: var(--white);
-      padding: 68px 0;
-      text-align: center;
-      border-bottom: 4px solid var(--gold-500);
-    }
-
-    .subpage-hero h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .subpage-hero p {
-      font-size: 1.1rem;
-      color: #dce5f2;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* Services Detailed Blocks */
-    .service-category-block {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 38px;
-      margin-bottom: 36px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .service-cat-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      margin-bottom: 28px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--slate-200);
-    }
-
-    .cat-num {
-      background: var(--navy-900);
-      color: var(--gold-400);
-      border: 2px solid var(--gold-500);
-      font-weight: 800;
-      font-size: 1.15rem;
-      padding: 10px 15px;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-
-    .service-cat-header h2 {
-      font-size: 1.6rem;
-      color: var(--navy-900);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .service-cat-header p {
-      color: var(--slate-600);
-      font-size: 1rem;
-    }
-
-    .subservices-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-    }
-
-    .subservice-card {
-      background: var(--slate-50);
-      border-radius: 10px;
-      padding: 24px;
-      border-left: 4px solid var(--gold-500);
-    }
-
-    .subservice-card h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 8px;
-    }
-
-    .subservice-card p {
-      font-size: 0.95rem;
-      color: var(--slate-600);
-    }
-
-    /* Values 5-Grid */
-    .values-5-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-    }
-
-    .value-box {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-top: 4px solid var(--gold-500);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .value-box h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 8px;
-    }
-
-    .value-box p {
-      font-size: 0.92rem;
-      color: var(--slate-600);
-    }
-
-    /* About Page Specifics */
-    .about-split {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .about-text h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 16px;
-    }
-
-    .about-text p {
-      color: var(--slate-600);
-      margin-bottom: 16px;
-      font-size: 1.02rem;
-    }
-
-    .about-profile-card {
-      background: var(--navy-900);
-      color: var(--white);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      border: 3px solid var(--gold-500);
-      box-shadow: var(--shadow-md);
-    }
-
-    .about-profile-card img {
-      width: 240px;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid var(--gold-400);
-      margin: 0 auto 16px;
-      display: block;
-    }
-
-    .about-profile-card .role-label {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
-
-    .about-profile-card .tagline-highlight {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--gold-400);
-    }
-
-    .guides-4-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-    }
-
-    .guide-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius);
-      padding: 26px 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .guide-card .num {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--gold-600);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .guide-card h3 {
-      font-size: 1.18rem;
-      color: var(--navy-900);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .guide-card p {
-      font-size: 0.93rem;
-      color: var(--slate-600);
-    }
-
-    /* Contact Page */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .contact-card-dark {
-      background: var(--navy-900);
-      color: var(--white);
-      padding: 36px;
-      border-radius: 16px;
-      border-top: 4px solid var(--gold-500);
-      box-shadow: var(--shadow-md);
-    }
-
-    .contact-card-dark h2 {
-      font-size: 1.65rem;
-      color: var(--white);
-      margin-bottom: 24px;
-      font-weight: 800;
-    }
-
-    .contact-detail {
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .contact-detail:last-of-type {
-      border-bottom: none;
-      margin-bottom: 24px;
-      padding-bottom: 0;
-    }
-
-    .contact-detail small {
-      display: block;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      color: var(--gold-400);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .contact-detail div {
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .contact-detail a:hover {
-      color: var(--gold-400);
-      text-decoration: underline;
-    }
-
-    .enquiry-box {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 36px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .enquiry-box h2 {
-      font-size: 1.65rem;
-      color: var(--navy-900);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .enquiry-box > p {
-      color: var(--slate-600);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      color: var(--slate-900);
-      background: var(--white);
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--gold-500);
-      box-shadow: 0 0 0 3px rgba(207, 160, 59, 0.18);
-    }
-
-    .form-status {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--navy-950);
-      color: #cbd5e1;
-      padding: 64px 0 28px;
-      border-top: 4px solid var(--gold-500);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr 1fr 1fr;
-      gap: 36px;
-      padding-bottom: 44px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .footer-brand h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--white);
-      margin-bottom: 12px;
-    }
-
-    .footer-brand h3 span {
-      color: var(--gold-400);
-      font-weight: 700;
-    }
-
-    .footer-brand p {
-      font-size: 0.94rem;
-      color: #94a3b8;
-      max-width: 320px;
-    }
-
-    .footer-col h4 {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--gold-400);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 16px;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.93rem;
-    }
-
-    .footer-col a:hover {
-      color: var(--gold-400);
-    }
-
-    .footer-bottom {
-      padding-top: 24px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: #94a3b8;
-    }
-
-    /* Floating WhatsApp Button */
-    .wa-float {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 999;
-      background: var(--whatsapp);
-      color: var(--white);
-      padding: 13px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 8px 24px rgba(31, 168, 85, 0.38);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s ease;
-    }
-
-    .wa-float:hover {
-      transform: translateY(-2px);
-      background: var(--whatsapp-dark);
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .why-split,
-      .about-split,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cards-2x2 {
-        grid-template-columns: 1fr;
-      }
-
-      .guides-4-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero-section h1 {
-        font-size: 2.25rem;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav-menu {
-        gap: 14px;
-      }
-
-      .nav-menu .hide-sm {
-        display: none;
-      }
-
-      .guides-4-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr Accountant by GNM — Global Network of Management</title>
+    <style>
+        :root {
+            --navy: #0B192C;
+            --navy-light: #152A46;
+            --gold: #C59B27;
+            --gold-light: #E2BE58;
+            --cream: #F8F7F4;
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --border: #E2E8F0;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 1.2rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--gold-light);
+        }
+
+        .btn-whatsapp-nav {
+            background-color: var(--whatsapp);
+            color: var(--white);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn-whatsapp-nav:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 4.5rem 5%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(197, 155, 39, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #CBD5E1;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 12px 26px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-light);
+        }
+
+        .btn-secondary {
+            border: 1.5px solid var(--white);
+            color: var(--white);
+            padding: 12px 26px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--navy);
+        }
+
+        .hero-contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .hero-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Circular Profile Image (Photo 1) */
+        .circle-frame {
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            overflow: hidden;
+            background-color: var(--white);
+        }
+
+        .circle-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            margin-top: 14px;
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .quote-pill {
+            margin-top: 8px;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #CBD5E1;
+        }
+
+        /* Home Office Showcase Banner (Photo 4 on Home Page) */
+        .home-office-showcase {
+            max-width: 1200px;
+            margin: -2rem auto 3rem;
+            padding: 0 5%;
+        }
+
+        .office-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(11, 25, 44, 0.1);
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+        }
+
+        .office-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .office-card-content {
+            padding: 2.5rem;
+        }
+
+        .office-card-content span {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .office-card-content h3 {
+            color: var(--navy);
+            font-size: 1.6rem;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .office-card-content p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Section Shared Styles */
+        section {
+            padding: 4.5rem 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-tag {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            color: var(--navy);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Core Services Overview Grid */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(11, 25, 44, 0.08);
+            border-color: var(--gold);
+        }
+
+        .card h3 {
+            color: var(--navy);
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            color: var(--gold);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+
+        .card-link:hover {
+            color: var(--navy);
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .why-us .section-header h2 {
+            color: var(--white);
+        }
+
+        .why-us .section-header p {
+            color: #CBD5E1;
+            font-style: italic;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .promise-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .promise-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .promise-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .promise-card p {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+        }
+
+        /* Detailed Services Section (Photo 3 in Services) */
+        .service-visual-banner {
+            margin-bottom: 3.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .service-visual-banner img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-visual-text {
+            padding: 2.5rem;
+        }
+
+        .service-visual-text h3 {
+            color: var(--navy);
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-visual-text p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .service-category-block {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .category-head {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-badge {
+            background: var(--navy);
+            color: var(--gold-light);
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .category-head h3 {
+            color: var(--navy);
+            font-size: 1.5rem;
+        }
+
+        .subservice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .subservice-item {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .subservice-item h4 {
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subservice-item p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        /* About Us Section (Photo 2 in About Us) */
+        .about-section {
+            background-color: var(--white);
+        }
+
+        .about-banner-box {
+            margin-bottom: 3rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(11, 25, 44, 0.12);
+            border: 2px solid var(--gold);
+            background: var(--navy);
+            text-align: center;
+        }
+
+        .about-banner-box img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-banner-caption {
+            padding: 12px;
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .about-content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: start;
+            margin-bottom: 3.5rem;
+        }
+
+        .about-story h3 {
+            color: var(--navy);
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-story p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 1.02rem;
+        }
+
+        .philosophy-box {
+            background: var(--navy);
+            color: var(--white);
+            padding: 2.2rem;
+            border-radius: 12px;
+            border-top: 5px solid var(--gold);
+        }
+
+        .philosophy-box h4 {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+        }
+
+        .philosophy-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-box p {
+            color: #CBD5E1;
+            font-size: 0.96rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .philosophy-quote {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            border-left: 3px solid var(--gold);
+            padding-left: 12px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .value-pill {
+            background: var(--cream);
+            padding: 1.4rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .value-pill h4 {
+            color: var(--navy);
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .value-pill p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* CTA Banner */
+        .cta-strip {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+            text-align: center;
+            padding: 3.5rem 5%;
+        }
+
+        .cta-strip h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .cta-strip p {
+            font-size: 1.08rem;
+            margin-bottom: 1.6rem;
+            font-weight: 500;
+        }
+
+        .btn-dark {
+            background: var(--navy);
+            color: var(--white);
+            padding: 13px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        .btn-dark:hover {
+            background: var(--navy-light);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3rem;
+        }
+
+        .contact-info-card {
+            background: var(--navy);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+        }
+
+        .contact-info-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--gold-light);
+        }
+
+        .contact-info-card > p {
+            color: #CBD5E1;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.4rem;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .info-item span, .info-item a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.05rem;
+        }
+
+        .contact-form-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+        }
+
+        .contact-form-card h3 {
+            color: var(--navy);
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-form-card > p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit-wa {
+            background: var(--whatsapp);
+            color: var(--white);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .btn-submit-email {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #060F1C;
+            color: #94A3B8;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 1fr 1fr;
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 0.6rem;
+            font-size: 0.92rem;
+        }
+
+        footer ul li a {
+            color: #94A3B8;
+            text-decoration: none;
+        }
+
+        footer ul li a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container,
+            .office-card,
+            .service-visual-banner,
+            .about-content-grid,
+            .contact-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .circle-frame {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a onclick="showPage('home')" class="brand-logo">
-        <div class="brand-emblem">MA</div>
-        <div class="brand-name">Mr Accountant <span>by GNM</span></div>
-      </a>
+    <!-- Header -->
+    <header>
+        <a href="#home" class="brand">
+            <div class="brand-logo">MA</div>
+            <div class="brand-text">
+                <h1>Mr Accountant by GNM</h1>
+                <span>Global Network of Management</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="https://wa.me/918209259656" target="_blank" class="btn-whatsapp-nav">WhatsApp Us</a>
+        </nav>
+    </header>
 
-      <nav class="nav-menu">
-        <a onclick="showPage('home')" id="nav-home" class="nav-link active">Home</a>
-        <a onclick="showPage('services')" id="nav-services" class="nav-link">Services</a>
-        <a onclick="showPage('about')" id="nav-about" class="nav-link">About</a>
-        <a onclick="showPage('contact')" id="nav-contact" class="nav-link">Contact</a>
-        <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-whatsapp hide-sm">WhatsApp Us</a>
-      </nav>
+    <!-- Hero Section (Home Page with Photo 1 in Circle) -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">Presented by GNM — Global Network of Management</div>
+                <h2>Your Trusted Partner for Accounts, Tax &amp; Business Growth</h2>
+                <p>At Mr Accountant, we help individuals, startups, and established businesses stay compliant and scale with confidence — guided by accuracy, strategy, and long-term growth.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn-primary">Explore Our Services</a>
+                    <a href="#contact" class="btn-secondary">Get in Touch</a>
+                </div>
+                <div class="hero-contact-info">
+                    <span>📞 +91 82092 59656</span>
+                    <span>📍 Alwar, Rajasthan</span>
+                </div>
+            </div>
+
+            <!-- Right Side Circular Frame with Photo 1 -->
+            <div class="hero-visual">
+                <div class="circle-frame">
+                    <img src="photo1.jpg" alt="Professional accounting office environment - Mr Accountant by GNM">
+                </div>
+                <div class="image-caption">Professional accounting office environment</div>
+                <div class="quote-pill">“Discipline Creates Freedom”</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fourth Photo Showcase on Home Page -->
+    <div class="home-office-showcase">
+        <div class="office-card">
+            <img src="photo4.jpg" alt="Collaborative Corporate Advisory Session - Mr Accountant by GNM">
+            <div class="office-card-content">
+                <span>Our Collaborative Workspace</span>
+                <h3>Dedicated Strategy &amp; Compliance Team</h3>
+                <p>We combine CA-level expertise with hands-on financial planning so your business meets every statutory deadline while building sustainable profitability.</p>
+                <a href="#about" class="card-link">Discover Our Story &amp; Philosophy →</a>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <!-- ==================== HOME PAGE ==================== -->
-  <main id="page-home" class="page-view active">
-    <!-- Hero -->
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <span class="hero-pill">Presented by GNM &mdash; Global Network of Management</span>
-          <h1>Your Trusted Partner for <span>Accounts, Tax &amp; Business Growth</span></h1>
-          <p class="hero-lead">At Mr Accountant, we help individuals, startups, and established businesses stay compliant and scale with confidence &mdash; guided by accuracy, strategy, and long-term growth.</p>
-          <div class="hero-cta-row">
-            <button onclick="showPage('services')" class="btn btn-gold">Explore Our Services</button>
-            <button onclick="showPage('contact')" class="btn btn-outline-light">Get in Touch</button>
-          </div>
-          <a href="tel:+918209259656" class="hero-phone-note">+91 82092 59656</a>
-        </div>
-
-        <div class="hero-visual">
-          <img src="external/image_8EBViP.png" alt="Professional accounting office environment - Mr Accountant by GNM" />
-          <div class="hero-visual-caption">Professional accounting office environment</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Motto Strip -->
-    <div class="motto-bar">
-      <div class="container">
-        <p><span>&ldquo;</span>Discipline Creates Freedom<span>&rdquo;</span></p>
-      </div>
-    </div>
-
-    <!-- What We Do / Our Core Services -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">What We Do</span>
-          <h2>Our Core Services</h2>
-          <p>Comprehensive financial and business solutions tailored to your needs.</p>
-        </div>
-
-        <div class="cards-2x2">
-          <div class="core-card">
-            <h3>Accounting &amp; Bookkeeping</h3>
-            <p>Accurate daily financial record-keeping and management to keep your business on solid ground. We handle the numbers so you can focus on growth.</p>
-            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
-          </div>
-
-          <div class="core-card">
-            <h3>Taxation &amp; Compliance</h3>
-            <p>Income Tax Returns (ITR), GST Compliance, and TDS Returns &mdash; filed on time, every time. Stay compliant without the stress.</p>
-            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
-          </div>
-
-          <div class="core-card">
-            <h3>Financial &amp; Business Advisory</h3>
-            <p>Strategic financial planning, business consultancy, and MIS reports to help you make informed decisions and build a stronger future.</p>
-            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
-          </div>
-
-          <div class="core-card">
-            <h3>Corporate &amp; Assurance Services</h3>
-            <p>Business registration, audit &amp; assurance, and professional corporate services that give your business the credibility it deserves.</p>
-            <a onclick="showPage('services')" class="card-link">Explore Service &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Philosophy Band -->
-    <section class="quote-band">
-      <div class="container">
-        <blockquote>&ldquo;Discipline Creates Freedom&rdquo;</blockquote>
-        <cite>&mdash; The guiding philosophy of Mr Accountant &mdash; GNM</cite>
-      </div>
-    </section>
-
-    <!-- Our Promise / Why Choose Mr Accountant? -->
-    <section class="section-pad">
-      <div class="container why-split">
-        <div class="why-media">
-          <img src="external/image_Bwmu7f.png" alt="Professional business advisory meeting - Mr Accountant by GNM" />
-          <div class="why-media-caption">Professional business advisory meeting</div>
-        </div>
-
-        <div>
-          <span class="kicker">Our Promise</span>
-          <h2 style="font-size: 2.15rem; font-weight: 800; color: var(--navy-900); margin-bottom: 10px;">Why Choose Mr Accountant?</h2>
-          <p style="font-size: 1.08rem; font-weight: 600; color: var(--gold-600);">&ldquo;We help you build a better you and a brighter tomorrow.&rdquo;</p>
-
-          <div class="numbered-list">
-            <div class="num-item">
-              <div class="num-badge">01</div>
-              <div>
-                <h4>Timely Service</h4>
-                <p>Deadlines matter. We deliver every engagement on time &mdash; no last-minute surprises, no missed filings.</p>
-              </div>
+    <!-- What We Do: Core Services Overview -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What We Do</span>
+                <h2>Our Core Services</h2>
+                <p>Comprehensive financial and business solutions tailored to your needs.</p>
             </div>
 
-            <div class="num-item">
-              <div class="num-badge">02</div>
-              <div>
-                <h4>Reliable Support</h4>
-                <p>A dedicated team that is always reachable. Your questions get answered, your concerns get resolved.</p>
-              </div>
-            </div>
+            <div class="grid-4">
+                <div class="card">
+                    <div>
+                        <h3>Accounting &amp; Bookkeeping</h3>
+                        <p>Accurate daily financial record-keeping and management to keep your business on solid ground. We handle the numbers so you can focus on growth.</p>
+                    </div>
+                    <a href="#service-accounting" class="card-link">Explore Service →</a>
+                </div>
 
-            <div class="num-item">
-              <div class="num-badge">03</div>
-              <div>
-                <h4>Client-Focused Approach</h4>
-                <p>Every client is unique. We tailor our advice and services to your specific goals and circumstances.</p>
-              </div>
+                <div class="card">
+                    <div>
+                        <h3>Taxation &amp; Compliance</h3>
+                        <p>Income Tax Returns (ITR), GST Compliance, and TDS Returns — filed on time, every time. Stay compliant without the stress.</p>
+                    </div>
+                    <a href="#service-taxation" class="card-link">Explore Service →</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Financial &amp; Business Advisory</h3>
+                        <p>Strategic financial planning, business consultancy, and MIS reports to help you make informed decisions and build a stronger future.</p>
+                    </div>
+                    <a href="#service-advisory" class="card-link">Explore Service →</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Corporate &amp; Assurance Services</h3>
+                        <p>Business registration, audit &amp; assurance, and professional corporate services that give your business the credibility it deserves.</p>
+                    </div>
+                    <a href="#service-corporate" class="card-link">Explore Service →</a>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="cta-banner">
-      <div class="container">
+    <!-- Why Choose Mr Accountant -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Promise</span>
+                <h2>Why Choose Mr Accountant?</h2>
+                <p>“We help you build a better you and a brighter tomorrow.”</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="promise-card">
+                    <div class="promise-num">01</div>
+                    <h4>Timely Service</h4>
+                    <p>Deadlines matter. We deliver every engagement on time — no last-minute surprises, no missed filings.</p>
+                </div>
+
+                <div class="promise-card">
+                    <div class="promise-num">02</div>
+                    <h4>Reliable Support</h4>
+                    <p>A dedicated team that is always reachable. Your questions get answered, your concerns get resolved.</p>
+                </div>
+
+                <div class="promise-card">
+                    <div class="promise-num">03</div>
+                    <h4>Client-Focused Approach</h4>
+                    <p>Every client is unique. We tailor our advice and services to your specific goals and circumstances.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Financial & Business Services (Third Photo in Services) -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What We Offer</span>
+                <h2>Comprehensive Financial &amp; Business Services</h2>
+                <p>From daily bookkeeping to strategic advisory — every service you need to stay compliant, grow confidently, and build lasting financial freedom.</p>
+            </div>
+
+            <!-- Third Photo Banner inside Services -->
+            <div class="service-visual-banner">
+                <img src="photo3.jpg" alt="Financial Analysis and Advisory Review - Mr Accountant by GNM">
+                <div class="service-visual-text">
+                    <span class="section-tag">Data-Driven Precision</span>
+                    <h3>Precision Reporting &amp; Strategic Insight</h3>
+                    <p>Whether reviewing monthly MIS statements, reconciling GST returns, or preparing statutory audits, our structured process ensures complete accuracy and clarity at every step.</p>
+                    <a href="https://wa.me/918209259656" target="_blank" class="btn-primary" style="display:inline-block; margin-top:0.5rem;">Consult Our Team</a>
+                </div>
+            </div>
+
+            <!-- 01 Accounting & Bookkeeping -->
+            <div id="service-accounting" class="service-category-block">
+                <div class="category-head">
+                    <span class="category-badge">01</span>
+                    <h3>Accounting &amp; Bookkeeping</h3>
+                </div>
+                <p>Accurate, organised financial records are the foundation of every successful business. We handle your day-to-day accounting so you always know exactly where you stand.</p>
+                <div class="subservice-grid">
+                    <div class="subservice-item">
+                        <h4>Accounting &amp; Bookkeeping</h4>
+                        <p>Daily financial record-keeping, ledger management, bank reconciliation, and monthly financial statements — maintained with precision so your books are always audit-ready.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 Taxation & Compliance -->
+            <div id="service-taxation" class="service-category-block">
+                <div class="category-head">
+                    <span class="category-badge">02</span>
+                    <h3>Taxation &amp; Compliance</h3>
+                </div>
+                <p>Tax obligations can be complex and time-sensitive. We ensure every filing is accurate, on time, and fully compliant — so you never face penalties or last-minute stress.</p>
+                <div class="subservice-grid">
+                    <div class="subservice-item">
+                        <h4>Income Tax Return (ITR)</h4>
+                        <p>Preparation and filing of individual and business income tax returns with maximum legitimate deductions and full compliance with the Income Tax Act.</p>
+                    </div>
+                    <div class="subservice-item">
+                        <h4>GST Compliance</h4>
+                        <p>GST registration, monthly/quarterly return filing (GSTR-1, GSTR-3B), annual returns, and reconciliation to keep your business fully GST-compliant.</p>
+                    </div>
+                    <div class="subservice-item">
+                        <h4>TDS Returns</h4>
+                        <p>Accurate TDS deduction calculations, quarterly TDS return filing, and TDS certificate issuance — ensuring you meet all withholding tax obligations on time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 Financial & Business Advisory -->
+            <div id="service-advisory" class="service-category-block">
+                <div class="category-head">
+                    <span class="category-badge">03</span>
+                    <h3>Financial &amp; Business Advisory</h3>
+                </div>
+                <p>Beyond compliance, we help you think strategically. Our advisory services translate your financial data into clear insights and actionable plans for growth.</p>
+                <div class="subservice-grid">
+                    <div class="subservice-item">
+                        <h4>Financial Planning</h4>
+                        <p>Personalised financial planning covering cash flow management, investment strategy, budgeting, and long-term wealth building aligned with your goals.</p>
+                    </div>
+                    <div class="subservice-item">
+                        <h4>Business Consultancy</h4>
+                        <p>Strategic business advice on structure, operations, profitability, and growth — drawing on deep expertise across industries and business stages.</p>
+                    </div>
+                    <div class="subservice-item">
+                        <h4>MIS Reports &amp; Analysis</h4>
+                        <p>Management Information System reports that give you a clear, real-time picture of your business performance — enabling faster, smarter decisions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 Corporate & Assurance Services -->
+            <div id="service-corporate" class="service-category-block">
+                <div class="category-head">
+                    <span class="category-badge">04</span>
+                    <h3>Corporate &amp; Assurance Services</h3>
+                </div>
+                <p>From starting a new venture to ensuring your existing business meets regulatory standards — we provide the professional services that give your business credibility and structure.</p>
+                <div class="subservice-grid">
+                    <div class="subservice-item">
+                        <h4>Business Registration</h4>
+                        <p>End-to-end assistance with company incorporation, LLP registration, partnership firm registration, and all associated regulatory filings with MCA and ROC.</p>
+                    </div>
+                    <div class="subservice-item">
+                        <h4>Audit &amp; Assurance</h4>
+                        <p>Statutory audits, internal audits, and tax audits conducted with independence and thoroughness — providing stakeholders with confidence in your financial statements.</p>
+                    </div>
+                    <div class="subservice-item">
+                        <h4>Other Professional Services</h4>
+                        <p>MSME registration, FSSAI licensing, trademark filing, and other professional compliance services tailored to your specific business requirements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section (Second Photo in About Us) -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Story</span>
+                <h2>Built on the Belief That Discipline Creates Freedom</h2>
+                <p>Mr Accountant was founded with a simple conviction: when individuals and businesses take control of their finances with discipline and clarity, they unlock the freedom to grow, invest, and thrive.</p>
+            </div>
+
+            <!-- Second Photo Banner inside About Us -->
+            <div class="about-banner-box">
+                <img src="photo2.jpg" alt="Mr Accountant Presenting by GNM - Global Network of Management Official Banner">
+                <div class="about-banner-caption">Mr Accountant — Presenting by GNM (Global Network of Management) | A Better You, A Brighter Tomorrow</div>
+            </div>
+
+            <div class="about-content-grid">
+                <div class="about-story">
+                    <span class="section-tag">Our Background</span>
+                    <h3>Who We Are</h3>
+                    <p><strong>Mr Accountant</strong> is presented by <strong>GNM — Global Network of Management</strong> — a professional services firm based in Alwar, Rajasthan. We serve individuals, startups, and established businesses across India who need a trusted partner for their accounting, taxation, and business growth needs.</p>
+                    <p>We believe that financial clarity is not a luxury — it is the foundation of every confident business decision. Our team brings together expertise in accounting, taxation, compliance, and strategic advisory to deliver a complete financial partnership under one roof.</p>
+                    <p>Whether you are filing your first ITR, registering a new company, or planning your next phase of growth, we bring the same commitment: <strong>accuracy today, strategy for tomorrow, and consistency always.</strong></p>
+                </div>
+
+                <div class="philosophy-box">
+                    <h4>Our Guiding Principle</h4>
+                    <h3>Our Philosophy</h3>
+                    <p>This is not just our tagline — it is the lens through which we approach every client engagement. Financial discipline — accurate records, timely compliance, strategic planning — is what creates the freedom to make bold decisions, seize opportunities, and build the future you envision.</p>
+                    <div class="philosophy-quote">
+                        “Discipline Creates Freedom”<br>
+                        <small style="font-weight:400; color:#CBD5E1;">— Mr Accountant, GNM</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Values & Commitments -->
+            <div class="section-header" style="margin-bottom:1.5rem;">
+                <span class="section-tag">Our Foundation</span>
+                <h2 style="font-size:1.8rem;">Core Values &amp; What Guides Us</h2>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-pill">
+                    <h4>Accuracy Today</h4>
+                    <p>Every number matters. We bring meticulous attention to detail to every engagement.</p>
+                </div>
+                <div class="value-pill">
+                    <h4>Strategy for Tomorrow</h4>
+                    <p>We don't just record the past — we help you plan a stronger financial future.</p>
+                </div>
+                <div class="value-pill">
+                    <h4>Consistency Always</h4>
+                    <p>Reliable, repeatable service you can count on — month after month, year after year.</p>
+                </div>
+                <div class="value-pill">
+                    <h4>Growth Together</h4>
+                    <p>Your success is our success. We grow alongside our clients as long-term partners.</p>
+                </div>
+                <div class="value-pill">
+                    <h4>Professional Approach</h4>
+                    <p>CA-level expertise delivered with integrity, confidentiality, and high standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mid-Page CTA Strip -->
+    <div class="cta-strip">
         <h2>Ready to Take Control of Your Finances?</h2>
-        <p>Let&rsquo;s start a conversation. Reach us on WhatsApp for a prompt, personal response.</p>
-        <div class="cta-actions">
-          <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20discuss%20my%20accounting%20and%20tax%20requirements." target="_blank" rel="noopener" class="btn btn-whatsapp">Chat on WhatsApp</a>
-          <a href="tel:+918209259656" class="btn btn-outline-light">+91 82092 59656</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== SERVICES PAGE ==================== -->
-  <main id="page-services" class="page-view">
-    <section class="subpage-hero">
-      <div class="container">
-        <span class="kicker kicker-light">What We Offer</span>
-        <h1>Comprehensive Financial &amp; Business Services</h1>
-        <p>From daily bookkeeping to strategic advisory &mdash; every service you need to stay compliant, grow confidently, and build lasting financial freedom.</p>
-      </div>
-    </section>
-
-    <section class="section-pad" style="background: var(--slate-50);">
-      <div class="container">
-
-        <!-- 01 -->
-        <div class="service-category-block">
-          <div class="service-cat-header">
-            <div class="cat-num">01</div>
-            <div>
-              <h2>Accounting &amp; Bookkeeping</h2>
-              <p>Accurate, organised financial records are the foundation of every successful business. We handle your day-to-day accounting so you always know exactly where you stand.</p>
-            </div>
-          </div>
-          <div class="subservices-grid">
-            <div class="subservice-card">
-              <h3>Accounting &amp; Bookkeeping</h3>
-              <p>Daily financial record-keeping, ledger management, bank reconciliation, and monthly financial statements &mdash; maintained with precision so your books are always audit-ready.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02 -->
-        <div class="service-category-block">
-          <div class="service-cat-header">
-            <div class="cat-num">02</div>
-            <div>
-              <h2>Taxation &amp; Compliance</h2>
-              <p>Tax obligations can be complex and time-sensitive. We ensure every filing is accurate, on time, and fully compliant &mdash; so you never face penalties or last-minute stress.</p>
-            </div>
-          </div>
-          <div class="subservices-grid">
-            <div class="subservice-card">
-              <h3>Income Tax Return (ITR)</h3>
-              <p>Preparation and filing of individual and business income tax returns with maximum legitimate deductions and full compliance with the Income Tax Act.</p>
-            </div>
-            <div class="subservice-card">
-              <h3>GST Compliance</h3>
-              <p>GST registration, monthly/quarterly return filing (GSTR-1, GSTR-3B), annual returns, and reconciliation to keep your business fully GST-compliant.</p>
-            </div>
-            <div class="subservice-card">
-              <h3>TDS Returns</h3>
-              <p>Accurate TDS deduction calculations, quarterly TDS return filing, and TDS certificate issuance &mdash; ensuring you meet all withholding tax obligations on time.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 -->
-        <div class="service-category-block">
-          <div class="service-cat-header">
-            <div class="cat-num">03</div>
-            <div>
-              <h2>Financial &amp; Business Advisory</h2>
-              <p>Beyond compliance, we help you think strategically. Our advisory services translate your financial data into clear insights and actionable plans for growth.</p>
-            </div>
-          </div>
-          <div class="subservices-grid">
-            <div class="subservice-card">
-              <h3>Financial Planning</h3>
-              <p>Personalised financial planning covering cash flow management, investment strategy, budgeting, and long-term wealth building aligned with your goals.</p>
-            </div>
-            <div class="subservice-card">
-              <h3>Business Consultancy</h3>
-              <p>Strategic business advice on structure, operations, profitability, and growth &mdash; drawing on deep expertise across industries and business stages.</p>
-            </div>
-            <div class="subservice-card">
-              <h3>MIS Reports &amp; Analysis</h3>
-              <p>Management Information System reports that give you a clear, real-time picture of your business performance &mdash; enabling faster, smarter decisions.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04 -->
-        <div class="service-category-block" style="margin-bottom: 0;">
-          <div class="service-cat-header">
-            <div class="cat-num">04</div>
-            <div>
-              <h2>Corporate &amp; Assurance Services</h2>
-              <p>From starting a new venture to ensuring your existing business meets regulatory standards &mdash; we provide the professional services that give your business credibility and structure.</p>
-            </div>
-          </div>
-          <div class="subservices-grid">
-            <div class="subservice-card">
-              <h3>Business Registration</h3>
-              <p>End-to-end assistance with company incorporation, LLP registration, partnership firm registration, and all associated regulatory filings with MCA and ROC.</p>
-            </div>
-            <div class="subservice-card">
-              <h3>Audit &amp; Assurance</h3>
-              <p>Statutory audits, internal audits, and tax audits conducted with independence and thoroughness &mdash; providing stakeholders with confidence in your financial statements.</p>
-            </div>
-            <div class="subservice-card">
-              <h3>Other Professional Services</h3>
-              <p>MSME registration, FSSAI licensing, trademark filing, and other professional compliance services tailored to your specific business requirements.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Our Foundation / Core Values -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Our Foundation</span>
-          <h2>Our Core Values</h2>
-        </div>
-
-        <div class="values-5-grid">
-          <div class="value-box">
-            <h3>Accuracy Today</h3>
-            <p>Every number matters. We bring meticulous attention to detail to every engagement.</p>
-          </div>
-          <div class="value-box">
-            <h3>Strategy for Tomorrow</h3>
-            <p>We don&rsquo;t just record the past &mdash; we help you plan a stronger financial future.</p>
-          </div>
-          <div class="value-box">
-            <h3>Consistency Always</h3>
-            <p>Reliable, repeatable service you can count on &mdash; month after month, year after year.</p>
-          </div>
-          <div class="value-box">
-            <h3>Growth Together</h3>
-            <p>Your success is our success. We grow alongside our clients as long-term partners.</p>
-          </div>
-          <div class="value-box">
-            <h3>Long-term Growth</h3>
-            <p>Every decision we make is guided by what&rsquo;s best for your long-term financial health.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services CTA -->
-    <section class="cta-banner">
-      <div class="container">
-        <h2>Not Sure Which Service You Need?</h2>
-        <p>Reach out and we&rsquo;ll guide you to the right solution for your situation.</p>
-        <div class="cta-actions">
-          <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20need%20guidance%20on%20which%20service%20is%20right%20for%20me." target="_blank" rel="noopener" class="btn btn-whatsapp">Talk to Us on WhatsApp</a>
-          <button onclick="showPage('contact')" class="btn btn-gold">Send an Enquiry</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== ABOUT PAGE ==================== -->
-  <main id="page-about" class="page-view">
-    <section class="subpage-hero">
-      <div class="container">
-        <span class="kicker kicker-light">Our Story</span>
-        <h1>Built on the Belief That Discipline Creates Freedom</h1>
-        <p>Mr Accountant was founded with a simple conviction: when individuals and businesses take control of their finances with discipline and clarity, they unlock the freedom to grow, invest, and thrive.</p>
-      </div>
-    </section>
-
-    <!-- Who We Are -->
-    <section class="section-pad">
-      <div class="container about-split">
-        <div class="about-text">
-          <span class="kicker">Our Background</span>
-          <h2>Who We Are</h2>
-          <p><strong>Mr Accountant</strong> is presented by <strong>GNM &mdash; Global Network of Management</strong> &mdash; a professional services firm based in Alwar, Rajasthan. We serve individuals, startups, and established businesses across India who need a trusted partner for their accounting, taxation, and business growth needs.</p>
-          <p>We believe that financial clarity is not a luxury &mdash; it is the foundation of every confident business decision. Our team brings together expertise in accounting, taxation, compliance, and strategic advisory to deliver a complete financial partnership under one roof.</p>
-          <p>Whether you are filing your first ITR, registering a new company, or planning your next phase of growth, we bring the same commitment: <strong>accuracy today, strategy for tomorrow, and consistency always.</strong></p>
-        </div>
-
-        <div class="about-profile-card">
-          <img src="external/image_8EBViP.png" alt="Mr Accountant — GNM professional" />
-          <div class="role-label">Mr Accountant &mdash; GNM professional</div>
-          <div class="tagline-highlight">&ldquo;A Better You. A Brighter Tomorrow.&rdquo;</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Philosophy -->
-    <section class="quote-band">
-      <div class="container" style="max-width: 820px;">
-        <span class="kicker kicker-light">Our Guiding Principle</span>
-        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 16px;">Our Philosophy</h2>
-        <p style="color: #dce5f2; font-size: 1.05rem; margin-bottom: 24px;">This is not just our tagline &mdash; it is the lens through which we approach every client engagement. Financial discipline &mdash; accurate records, timely compliance, strategic planning &mdash; is what creates the freedom to make bold decisions, seize opportunities, and build the future you envision.</p>
-        <blockquote>&ldquo;Discipline Creates Freedom&rdquo;</blockquote>
-        <cite>&mdash; Mr Accountant, GNM</cite>
-      </div>
-    </section>
-
-    <!-- What Drives Us / What Guides Us -->
-    <section class="section-pad" style="background: var(--slate-50);">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">What Drives Us</span>
-          <h2>What Guides Us</h2>
-        </div>
-
-        <div class="guides-4-grid">
-          <div class="guide-card">
-            <span class="num">01</span>
-            <h3>Accuracy</h3>
-            <p>We hold ourselves to the highest standard of precision. Every figure, every filing, every report is verified and correct.</p>
-          </div>
-          <div class="guide-card">
-            <span class="num">02</span>
-            <h3>Strategy</h3>
-            <p>We look beyond compliance to help you plan ahead &mdash; turning financial data into actionable insight.</p>
-          </div>
-          <div class="guide-card">
-            <span class="num">03</span>
-            <h3>Consistency</h3>
-            <p>Our clients trust us because we show up reliably, every time. No surprises, no missed deadlines.</p>
-          </div>
-          <div class="guide-card">
-            <span class="num">04</span>
-            <h3>Long-term Growth</h3>
-            <p>We measure our success by yours. Every recommendation we make is oriented toward your sustainable, long-term growth.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Commitment / Our Promise to You -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Our Commitment</span>
-          <h2>Our Promise to You</h2>
-        </div>
-
-        <div class="values-5-grid">
-          <div class="value-box">
-            <h3>Timely Service</h3>
-            <p>Every deadline met. Every filing on time. We respect your time and your compliance calendar.</p>
-          </div>
-          <div class="value-box">
-            <h3>Reliable Support</h3>
-            <p>A team that is always reachable. Your questions get answered promptly and clearly.</p>
-          </div>
-          <div class="value-box">
-            <h3>Client-Focused Approach</h3>
-            <p>We tailor every engagement to your specific goals, industry, and stage of growth.</p>
-          </div>
-          <div class="value-box">
-            <h3>Professional Approach</h3>
-            <p>CA-level expertise delivered with integrity, confidentiality, and the highest professional standards.</p>
-          </div>
-          <div class="value-box">
-            <h3>Long-term Partnership</h3>
-            <p>We are not a one-time service provider. We are your long-term financial partner, invested in your journey.</p>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
-          <button onclick="showPage('services')" class="btn btn-navy">Explore Our Services</button>
-          <button onclick="showPage('contact')" class="btn btn-gold">Get in Touch</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== CONTACT PAGE ==================== -->
-  <main id="page-contact" class="page-view">
-    <section class="subpage-hero">
-      <div class="container">
-        <span class="kicker kicker-light">Get in Touch</span>
-        <h1>We&rsquo;re Here to Help You Move Forward</h1>
-        <p>Whether you have a question, need a consultation, or are ready to get started &mdash; reach out and we&rsquo;ll respond promptly.</p>
-      </div>
-    </section>
-
-    <section class="section-pad">
-      <div class="container contact-grid">
-        <div class="contact-card-dark">
-          <span class="kicker kicker-light" style="margin-bottom: 6px;">Reach Us Directly</span>
-          <h2>Contact Details</h2>
-
-          <div class="contact-detail">
-            <small>Phone</small>
-            <div><a href="tel:+918209259656">+91 82092 59656</a></div>
-          </div>
-
-          <div class="contact-detail">
-            <small>Email</small>
-            <div><a href="mailto:CAAlwar.1998@gmail.com">CAAlwar.1998@gmail.com</a></div>
-          </div>
-
-          <div class="contact-detail">
-            <small>Location</small>
-            <div>Alwar, Rajasthan, India</div>
-          </div>
-
-          <div class="contact-detail">
-            <small>Working Hours</small>
-            <div>Monday &ndash; Saturday, 10:00 AM &ndash; 7:00 PM IST</div>
-          </div>
-
-          <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">Chat on WhatsApp</a>
-        </div>
-
-        <div class="enquiry-box">
-          <h2>Send Us a Message</h2>
-          <p>Fill in the form and we&rsquo;ll get back to you within one business day.</p>
-
-          <form id="contact-form" onsubmit="handleContactSubmit(event)">
-            <div class="field">
-              <label for="c-name">Full Name *</label>
-              <input type="text" id="c-name" required placeholder="Enter your full name" />
-            </div>
-            <div class="field">
-              <label for="c-phone">Phone / WhatsApp Number *</label>
-              <input type="tel" id="c-phone" required placeholder="+91 XXXXX XXXXX" />
-            </div>
-            <div class="field">
-              <label for="c-email">Email Address</label>
-              <input type="email" id="c-email" placeholder="you@example.com" />
-            </div>
-            <div class="field">
-              <label for="c-service">Service Needed</label>
-              <select id="c-service">
-                <option value="Accounting & Bookkeeping">Accounting &amp; Bookkeeping</option>
-                <option value="Income Tax Return (ITR)">Income Tax Return (ITR)</option>
-                <option value="GST Compliance">GST Compliance</option>
-                <option value="TDS Returns">TDS Returns</option>
-                <option value="Financial Planning">Financial Planning</option>
-                <option value="Business Consultancy">Business Consultancy</option>
-                <option value="MIS Reports & Analysis">MIS Reports &amp; Analysis</option>
-                <option value="Business Registration">Business Registration</option>
-                <option value="Audit & Assurance">Audit &amp; Assurance</option>
-                <option value="Other Professional Services">Other Professional Services</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="c-msg">Message *</label>
-              <textarea id="c-msg" rows="4" required placeholder="How can we help you?"></textarea>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <button type="submit" class="btn btn-gold" style="flex: 1;">Send via WhatsApp</button>
-              <button type="button" onclick="sendViaEmail()" class="btn btn-navy" style="flex: 1;">Send via Email</button>
-            </div>
-            <div id="form-status" class="form-status"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>Mr Accountant <span>by GNM &mdash; Global Network of Management</span></h3>
-          <p>Your trusted partner for accounts, tax, and business growth. Guided by the belief that Discipline Creates Freedom.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a onclick="showPage('home')" style="cursor:pointer;">Home</a></li>
-            <li><a onclick="showPage('services')" style="cursor:pointer;">Services</a></li>
-            <li><a onclick="showPage('about')" style="cursor:pointer;">About</a></li>
-            <li><a onclick="showPage('contact')" style="cursor:pointer;">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Our Services</h4>
-          <ul>
-            <li><a onclick="showPage('services')" style="cursor:pointer;">Accounting &amp; Bookkeeping</a></li>
-            <li><a onclick="showPage('services')" style="cursor:pointer;">Taxation &amp; Compliance</a></li>
-            <li><a onclick="showPage('services')" style="cursor:pointer;">Financial &amp; Business Advisory</a></li>
-            <li><a onclick="showPage('services')" style="cursor:pointer;">Corporate &amp; Assurance Services</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Get in Touch</h4>
-          <ul>
-            <li><a href="tel:+918209259656">+91 82092 59656</a></li>
-            <li><a href="mailto:CAAlwar.1998@gmail.com">CAAlwar.1998@gmail.com</a></li>
-            <li>Alwar, Rajasthan, India</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        &copy; 2026 Mr Accountant &mdash; GNM. All rights reserved.
-      </div>
+        <p>Not sure which service you need? Reach out on WhatsApp or send an enquiry for a prompt, personal response.</p>
+        <a href="https://wa.me/918209259656" target="_blank" class="btn-dark">Chat on WhatsApp (+91 82092 59656)</a>
+        <a href="#contact" class="btn-secondary" style="border-color:var(--navy); color:var(--navy);">Send an Enquiry</a>
     </div>
-  </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/918209259656?text=Hello%20Mr%20Accountant%20(GNM),%20I%20would%20like%20to%20connect." target="_blank" rel="noopener" class="wa-float">
-    WhatsApp Us
-  </a>
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get in Touch</span>
+                <h2>We're Here to Help You Move Forward</h2>
+                <p>Whether you have a question, need a consultation, or are ready to get started — reach out and we'll respond promptly.</p>
+            </div>
 
-  <script>
-    function showPage(pageId) {
-      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <h3>Contact Details</h3>
+                    <p>Reach us directly via phone, WhatsApp, or email during working hours.</p>
 
-      const target = document.getElementById('page-' + pageId);
-      const navItem = document.getElementById('nav-' + pageId);
-      if (target) target.classList.add('active');
-      if (navItem) navItem.classList.add('active');
+                    <div class="info-item">
+                        <strong>Phone / WhatsApp</strong>
+                        <a href="tel:+918209259656">+91 82092 59656</a>
+                    </div>
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+                    <div class="info-item">
+                        <strong>Email</strong>
+                        <a href="mailto:CAAlwar.1998@gmail.com">CAAlwar.1998@gmail.com</a>
+                    </div>
 
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('c-name').value.trim();
-      const phone = document.getElementById('c-phone').value.trim();
-      const email = document.getElementById('c-email').value.trim();
-      const service = document.getElementById('c-service').value;
-      const msg = document.getElementById('c-msg').value.trim();
+                    <div class="info-item">
+                        <strong>Location</strong>
+                        <span>Alwar, Rajasthan, India</span>
+                    </div>
 
-      const text = `Hello Mr Accountant (GNM),%0A%0A*Website Enquiry*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}${email ? '%0A*Email:* ' + encodeURIComponent(email) : ''}%0A*Service:* ${encodeURIComponent(service)}%0A*Message:* ${encodeURIComponent(msg)}`;
-      window.open(`https://wa.me/918209259656?text=${text}`, '_blank');
+                    <div class="info-item">
+                        <strong>Working Hours</strong>
+                        <span>Monday – Saturday, 10:00 AM – 7:00 PM IST</span>
+                    </div>
 
-      const status = document.getElementById('form-status');
-      status.style.display = 'block';
-      status.textContent = 'Opening WhatsApp with your message details. We respond within one business day!';
-    }
+                    <a href="https://wa.me/918209259656" target="_blank" class="btn-whatsapp-nav" style="display:inline-block; margin-top:1rem;">Chat on WhatsApp</a>
+                </div>
 
-    function sendViaEmail() {
-      const name = document.getElementById('c-name').value.trim() || 'Website Visitor';
-      const phone = document.getElementById('c-phone').value.trim() || 'Not provided';
-      const email = document.getElementById('c-email').value.trim() || 'Not provided';
-      const service = document.getElementById('c-service').value;
-      const msg = document.getElementById('c-msg').value.trim() || 'Please get in touch with me.';
+                <div class="contact-form-card">
+                    <h3>Send Us a Message</h3>
+                    <p>Fill in the form and we'll get back to you within one business day.</p>
 
-      const subject = encodeURIComponent(`Website Enquiry: ${service} - ${name}`);
-      const body = encodeURIComponent(`Name: ${name}
-Phone: ${phone}
-Email: ${email}
-Service: ${service}
+                    <form id="enquiryForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone / WhatsApp Number *</label>
+                            <input type="tel" id="phone" required placeholder="e.g., +91 98765 43210">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="yourname@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service">
+                                <option value="Accounting & Bookkeeping">Accounting &amp; Bookkeeping</option>
+                                <option value="Income Tax Return (ITR)">Income Tax Return (ITR)</option>
+                                <option value="GST Compliance">GST Compliance</option>
+                                <option value="TDS Returns">TDS Returns</option>
+                                <option value="Financial Planning">Financial Planning</option>
+                                <option value="Business Consultancy">Business Consultancy</option>
+                                <option value="MIS Reports & Analysis">MIS Reports &amp; Analysis</option>
+                                <option value="Business Registration">Business Registration</option>
+                                <option value="Audit & Assurance">Audit &amp; Assurance</option>
+                                <option value="Other Professional Services">Other Professional Services</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" rows="4" required placeholder="Briefly describe how we can help you..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" onclick="sendWhatsApp()" class="btn-submit-wa">Send via WhatsApp</button>
+                            <button type="button" onclick="sendEmail()" class="btn-submit-email">Send via Email</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Mr Accountant by GNM — Global Network of Management</h4>
+                <p style="font-size:0.92rem; line-height:1.6;">Your trusted partner for accounts, tax, and business growth. Guided by the belief that Discipline Creates Freedom.</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#service-accounting">Accounting &amp; Bookkeeping</a></li>
+                    <li><a href="#service-taxation">Taxation &amp; Compliance</a></li>
+                    <li><a href="#service-advisory">Financial &amp; Business Advisory</a></li>
+                    <li><a href="#service-corporate">Corporate &amp; Assurance Services</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Get in Touch</h4>
+                <ul>
+                    <li>+91 82092 59656</li>
+                    <li>CAAlwar.1998@gmail.com</li>
+                    <li>Alwar, Rajasthan, India</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Mr Accountant — GNM. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        function getFormData() {
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+            return { name, phone, email, service, message };
+        }
+
+        function sendWhatsApp() {
+            const data = getFormData();
+            if (!data.name || !data.phone || !data.message) {
+                alert("Please fill in your Full Name, Phone Number, and Message.");
+                return;
+            }
+            const text = `Hello Mr Accountant (GNM),%0A%0A*Name:* ${encodeURIComponent(data.name)}%0A*Phone:* ${encodeURIComponent(data.phone)}%0A*Email:* ${encodeURIComponent(data.email || 'N/A')}%0A*Service:* ${encodeURIComponent(data.service)}%0A*Message:* ${encodeURIComponent(data.message)}`;
+            window.open(`https://wa.me/918209259656?text=${text}`, '_blank');
+        }
+
+        function sendEmail() {
+            const data = getFormData();
+            if (!data.name || !data.phone || !data.message) {
+                alert("Please fill in your Full Name, Phone Number, and Message.");
+                return;
+            }
+            const subject = encodeURIComponent(`Service Enquiry: ${data.service} - ${data.name}`);
+            const body = encodeURIComponent(`Name: ${data.name}
+Phone/WhatsApp: ${data.phone}
+Email: ${data.email || 'N/A'}
+Service Needed: ${data.service}
 
 Message:
-${msg}`);
-      window.location.href = `mailto:CAAlwar.1998@gmail.com?subject=${subject}&body=${body}`;
-    }
-  </script>
+${data.message}`);
+            window.location.href = `mailto:CAAlwar.1998@gmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+
 </body>
 </html>
